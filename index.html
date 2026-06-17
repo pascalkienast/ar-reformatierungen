@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover for iOS Safari fullscreen camera (spec §5, verbatim) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Reformatierungen — Verortungen / Mobile Displays</title>
+
+  <!-- §0.1 importmap — VERBATIM, before the js modules.
+       three@0.160.0 is the documented MindAR 1.2.5 pairing (peer floor r136 is unused by examples). -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+      "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ================= SELECTION SCREEN (visible at start) ================= -->
+  <main id="selection-screen">
+    <header class="intro">
+      <h1>Reformatierungen</h1>
+      <p class="subtitle">Verortungen — Mobile Displays</p>
+      <p class="lede">
+        Ein Pressefoto, das immer kleiner wird, während die Bedienoberfläche wächst:
+        vom Großformat bis zur Smartwatch-Push. Das dokumentarische Bild wird heute
+        <em>für</em> das mobile Display produziert.
+      </p>
+    </header>
+
+    <!-- (1) Foto-Auswahl -->
+    <section class="block">
+      <h2>1 · Pressefoto wählen</h2>
+      <div id="photo-picker" class="picker" role="radiogroup" aria-label="Pressefoto"></div>
+
+      <!-- (2) Optionaler eigener Upload -->
+      <label id="photo-upload-label" for="photo-upload" class="upload-label">
+        Eigenes Bild laden …
+      </label>
+      <input id="photo-upload" type="file" accept="image/*" hidden>
+    </section>
+
+    <!-- (3) Modus -->
+    <section class="block">
+      <h2>2 · Modus</h2>
+      <div class="mode-toggle" role="radiogroup" aria-label="Modus">
+        <button id="mode-journey" type="button" class="mode-btn" role="radio" aria-checked="true">
+          Reformatierung
+          <span class="mode-sub">Schritt für Schritt durch die Formate</span>
+        </button>
+        <button id="mode-explorer" type="button" class="mode-btn" role="radio" aria-checked="false">
+          Explorer
+          <span class="mode-sub">Gerät &amp; Kontext frei wählen</span>
+        </button>
+      </div>
+
+      <!-- (3) Explorer-Steuerung, nur im Explorer-Modus sichtbar -->
+      <div id="explorer-controls" class="hidden">
+        <h3>Gerät</h3>
+        <div id="device-picker" class="picker" role="radiogroup" aria-label="Gerät"></div>
+        <h3>Kontext</h3>
+        <div id="context-picker" class="picker" role="radiogroup" aria-label="Kontext"></div>
+      </div>
+    </section>
+
+    <!-- (5) Start + Marker-Hinweis -->
+    <section class="block">
+      <p class="marker-hint">
+        Drucke den Marker aus, lege ihn flach und gut beleuchtet hin.
+        Richte nach dem Start die Kamera darauf — das Bild schwebt darüber.
+      </p>
+      <button id="start-btn" type="button" class="primary-btn">AR starten</button>
+      <p class="https-hint">Kamera benötigt HTTPS. Erlaube den Kamerazugriff, wenn gefragt.</p>
+    </section>
+  </main>
+
+  <!-- ================= AR OVERLAY (starts hidden) ================= -->
+  <div id="ar-overlay" class="hidden">
+    <!-- MindAR mount point: MindAR injects the camera <video> + its <canvas> here -->
+    <div id="ar-container"></div>
+
+    <!-- HUD floats above the camera; center stays clear so journey taps reach #ar-container -->
+    <div id="hud">
+      <div class="hud-bar">
+        <div id="hud-stage" class="hud-stage"></div>
+        <button id="exit-btn" type="button" class="hud-exit">Beenden</button>
+      </div>
+      <div id="hud-hint" class="hud-hint">Kamera auf den Marker richten</div>
+
+      <!-- Explorer-Steuerung im AR-Betrieb (ui.js befüllt + zeigt sie nur im Explorer-Modus) -->
+      <div id="ar-explorer-controls" class="hidden"></div>
+    </div>
+  </div>
+
+  <!-- Single module entry; the graph pulls data.js / renderers.js / ar.js (spec §5) -->
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>

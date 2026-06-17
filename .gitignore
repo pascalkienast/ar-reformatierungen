@@ -1,0 +1,12 @@
+# Urheberrechtlich geschützte Pressefotos NICHT committen
+assets/photos/merz-trump-g7.webp
+assets/photos/g7-*.jpg
+assets/photos/press-*.jpg
+
+# OS / Editor / Build
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+.venv/
+__pycache__/
